@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mortech | Smart House</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="logo">M<span>+</span></div>
+      <h1>MORTECH</h1>
+      <p>Smart House Management</p>
+
+      <input id="email" type="email" placeholder="Email address">
+      <input id="password" type="password" placeholder="Password">
+
+      <button id="loginBtn">SIGN IN</button>
+      <p id="loginMessage"></p>
+    </div>
+  </div>
+
+  <div id="dashboard" class="dashboard hidden">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">M+</span>
+        <div>
+          <h2>MORTECH</h2>
+          <small>SMART HOUSE</small>
+        </div>
+      </div>
+
+      <nav>
+        <a class="active" href="#overview">Overview</a>
+        <a href="#environment">Environment</a>
+        <a href="#controls">Appliance Control</a>
+        <a href="#system">System Health</a>
+        <a href="#logs">Activity Logs</a>
+      </nav>
+
+      <button id="logoutBtn" class="logout">LOG OUT</button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <h1>Smart House Dashboard</h1>
+          <p>Intelligent home monitoring and control</p>
+        </div>
+
+        <div class="device-indicator">
+          <span id="onlineDot" class="dot offline"></span>
+          <span id="onlineText">Connecting...</span>
+        </div>
+      </header>
+
+      <section id="overview">
+        <div class="section-heading">
+          <h2>Environment Overview</h2>
+          <span id="lastUpdated">Waiting for data...</span>
+        </div>
+
+        <div class="cards">
+
+          <div class="metric-card">
+            <span>Temperature</span>
+            <h2 id="temperature">-- °C</h2>
+            <small>Room temperature</small>
+          </div>
+
+          <div class="metric-card">
+            <span>Humidity</span>
+            <h2 id="humidity">-- %</h2>
+            <small>Relative humidity</small>
+          </div>
+
+          <div class="metric-card">
+            <span>Motion</span>
+            <h2 id="motion">--</h2>
+            <small>Occupancy sensor</small>
+          </div>
+
+          <div class="metric-card">
+            <span>Wi-Fi Signal</span>
+            <h2 id="wifi">-- dBm</h2>
+            <small>Network strength</small>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="controls">
+        <div class="section-heading">
+          <h2>Appliance Control</h2>
+          <span>Manual operation</span>
+        </div>
+
+        <div class="control-grid">
+
+          <div class="control-card">
+            <div class="control-icon">☀</div>
+            <h3>Room Lighting</h3>
+            <p id="lightStatus">OFF</p>
+            <label class="switch">
+              <input type="checkbox" id="lightSwitch">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="control-card">
+            <div class="control-icon">◉</div>
+            <h3>Room Fan</h3>
+            <p id="fanStatus">OFF</p>
+            <label class="switch">
+              <input type="checkbox" id="fanSwitch">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+        </div>
+        <p id="controlMessage"></p>
+      </section>
+
+      <section id="environment">
+        <div class="section-heading">
+          <h2>Environmental History</h2>
+          <span>Recent readings</span>
+        </div>
+
+        <div class="chart-card">
+          <canvas id="environmentChart"></canvas>
+        </div>
+      </section>
+
+      <section id="system">
+        <div class="section-heading">
+          <h2>System Health</h2>
+        </div>
+
+        <div class="system-grid">
+          <div class="system-card">
+            <span>Device uptime</span>
+            <h3 id="uptime">--</h3>
+          </div>
+
+          <div class="system-card">
+            <span>Light relay</span>
+            <h3 id="lightRelay">--</h3>
+          </div>
+
+          <div class="system-card">
+            <span>Fan relay</span>
+            <h3 id="fanRelay">--</h3>
+          </div>
+
+          <div class="system-card">
+            <span>Sensor health</span>
+            <h3 id="sensorHealth">--</h3>
+          </div>
+        </div>
+      </section>
+
+      <section id="logs">
+        <div class="section-heading">
+          <h2>Activity Logs</h2>
+        </div>
+
+        <div class="log-card">
+          <div id="logList">
+            <p>Waiting for activity...</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        MORTECH ENGINEERING © 2026
+        <span>Intelligent Engineering Solutions</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
