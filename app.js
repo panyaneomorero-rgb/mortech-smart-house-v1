@@ -158,6 +158,10 @@ function listenSensors() {
 // DEVICE STATUS
 // =====================================================
 
+
+let lastHeartbeatValue = null;
+let lastHeartbeatReceivedAt = 0;
+
 function listenDevice() {
 
   const deviceRef = ref(db, `${ROOT}/Device`);
@@ -170,9 +174,29 @@ function listenDevice() {
 
     const heartbeat = Number(data.lastHeartbeat || 0);
 
-    const isOnline =
+    // Detect a new heartbeat rather than comparing
+    // device uptime with the computer's clock.
+
+    if (
       heartbeat > 0 &&
-      Date.now() - heartbeat < 30000;
+      heartbeat !== lastHeartbeatValue
+    ) {
+
+      lastHeartbeatValue = heartbeat;
+      lastHeartbeatReceivedAt = Date.now();
+    }
+
+    $("wifi").textContent =
+      (data.wifiRSSI ?? "--") + " dBm";
+  });
+
+  // Evaluate device status every second.
+
+  setInterval(() => {
+
+    const isOnline =
+      lastHeartbeatReceivedAt > 0 &&
+      Date.now() - lastHeartbeatReceivedAt < 30000;
 
     $("onlineDot").className =
       isOnline ? "dot online" : "dot offline";
@@ -180,10 +204,9 @@ function listenDevice() {
     $("onlineText").textContent =
       isOnline ? "DEVICE ONLINE" : "DEVICE OFFLINE";
 
-    $("wifi").textContent =
-      (data.wifiRSSI ?? "--") + " dBm";
-  });
+  }, 1000);
 }
+
 
 // =====================================================
 // RELAY STATE
